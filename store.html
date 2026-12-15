@@ -19,13 +19,14 @@ main{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;max-width:
 var API='https://script.google.com/macros/s/AKfycbxH0IzdDp2G8ysZPGXHkuuRQZ0cZtHc-3232PcBo_smR2TMEBUsCylu266lpjdTKuio/exec';
 var L={bn:'🇧🇩 বাংলা',en:'🇬🇧 English',ja:'🇯🇵 日本語',np:'🇳🇵 नेपाली',hi:'🇮🇳 हिन्दी',id:'🇮🇩 Indonesia',mn:'🇲🇳 Монгол'},lang='bn';
 function $(i){return document.getElementById(i)}
+function view(u){var m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^ ]*id=)([\w-]+)/);if(m)return'https://drive.google.com/file/d/'+m[1]+'/preview';if(/\.pdf($|\?)/i.test(u))return'https://docs.google.com/viewer?url='+encodeURIComponent(u);return u}
 var books=[],book='',blang='bn';
 function set(c){lang=c;$('lo').style.display='none';draw()}
 function el(t,x,p){var e=document.createElement(t);e.textContent=x;p.appendChild(e);return e}
 function draw(){var m=$('m'),v=$('q').value.toLowerCase();m.textContent='';
 var by={};books.forEach(function(r){if(r.book.toLowerCase().indexOf(v)<0)return;if(!by[r.book]||r.lang===lang)by[r.book]=r});
 Object.keys(by).forEach(function(k){var r=by[k];var c=el('div','',m);c.className='c';el('div','📚',c);el('h3',r.book,c);el('p',(L[r.lang]||r.lang)+(r.lang===lang?'':' (only)'),c);
-if(r.read){var a=el('button','📖 Read',c);a.style.cssText='background:#16a34a;margin-bottom:8px';a.onclick=function(){location.href=r.read}}
+if(r.read){var a=el('button','📖 Read',c);a.style.cssText='background:#16a34a;margin-bottom:8px';a.onclick=function(){location.href=view(r.read)}}
 el('button','⬇️ Download',c).onclick=function(){book=r.book;blang=r.lang;$('fo').style.display='flex';$('msg').textContent='';$('dl').hidden=true}});
 if(!m.children.length)el('p','No book found.',m)}
 Object.keys(L).forEach(function(c){var b=el('button',L[c],$('ls'));b.className='l';b.onclick=function(){set(c)}});
