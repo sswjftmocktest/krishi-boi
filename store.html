@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Books Download</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f6;font-family:system-ui;color:#222}
+header{position:sticky;top:0;background:#e0146c;color:#fff;padding:14px;text-align:center}h1{font-size:19px;margin:4px 0 14px}
+.r{display:flex;gap:10px}input,button{font:inherit;border:0;border-radius:30px;padding:12px 16px}header input{flex:1;min-width:0}
+header button{background:#fff;color:#e0146c;font-weight:700}
+main{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;max-width:640px;margin:auto}
+.c{background:#fff;border-radius:16px;border-top:5px solid #f97316;overflow:hidden;text-align:center;padding:12px}
+.c div{font-size:64px}.c button,#go{width:100%;background:#f97316;color:#fff;font-weight:700}
+.o{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;z-index:5}
+.s{background:#fff;width:100%;max-width:640px;margin:auto auto 0;border-radius:20px 20px 0 0;padding:16px;max-height:75vh;overflow:auto}
+.s>button.l{display:block;width:100%;text-align:left;background:none;border-bottom:1px solid #eee;border-radius:0}
+.s input{width:100%;border:1px solid #ccc;margin-bottom:10px}#dl{display:block;text-align:center;background:#16a34a;color:#fff;padding:14px;border-radius:30px;text-decoration:none;font-weight:700}
+</style></head><body>
+<header><h1>JFT &amp; SSW FREE BOOKS</h1><div class="r"><input id="q" placeholder="🔍 Search book..."><button id="lb">🌐 Language</button></div></header>
+<main id="m"><p>Loading...</p></main>
+<div class="o" id="lo"><div class="s" id="ls"></div></div>
+<div class="o" id="fo"><div class="s"><h3>🔐 Login</h3><input id="id" placeholder="ID" autocapitalize="off"><input id="pw" type="password" placeholder="Password"><button id="go">Login</button><p id="msg"></p><a id="dl" hidden target="_blank" rel="noopener">⬇️ Download PDF</a></div></div>
+<script>
+var API='https://script.google.com/macros/s/AKfycbxH0IzdDp2G8ysZPGXHkuuRQZ0cZtHc-3232PcBo_smR2TMEBUsCylu266lpjdTKuio/exec';
+var L={bn:'🇧🇩 বাংলা',en:'🇬🇧 English',ja:'🇯🇵 日本語',np:'🇳🇵 नेपाली',hi:'🇮🇳 हिन्दी',id:'🇮🇩 Indonesia',mn:'🇲🇳 Монгол'},lang='bn';
+function $(i){return document.getElementById(i)}
+var books=[],book='';
+function set(c){lang=c;$('lo').style.display='none';draw()}
+function el(t,x,p){var e=document.createElement(t);e.textContent=x;p.appendChild(e);return e}
+function draw(){var m=$('m'),v=$('q').value.toLowerCase();m.textContent='';
+books.filter(function(r){return r.lang===lang&&r.book.toLowerCase().indexOf(v)>=0}).forEach(function(r){var c=el('div','',m);c.className='c';el('div','📚',c);el('h3',r.book,c);el('p',L[lang],c);
+if(r.read){var a=el('button','📖 Read',c);a.style.cssText='background:#16a34a;margin-bottom:8px';a.onclick=function(){location.href=r.read}}
+el('button','⬇️ Download',c).onclick=function(){book=r.book;$('fo').style.display='flex';$('msg').textContent='';$('dl').hidden=true}});
+if(!m.children.length)el('p','No book in this language yet.',m)}
+Object.keys(L).forEach(function(c){var b=el('button',L[c],$('ls'));b.className='l';b.onclick=function(){set(c)}});
+$('lb').onclick=function(){$('lo').style.display='flex'};
+$('q').oninput=draw;
+fetch(API).then(function(r){return r.json()}).then(function(d){books=d;draw()}).catch(function(){$('m').textContent='Could not load books.'});
+['lo','fo'].forEach(function(i){$(i).onclick=function(e){if(e.target===this)this.style.display='none'}});
+$('go').onclick=function(){var b=this;b.disabled=true;$('msg').textContent='Checking...';$('dl').hidden=true;
+fetch(API,{method:'POST',body:JSON.stringify({id:$('id').value.trim(),pw:$('pw').value.trim(),lang:lang,book:book})}).then(function(r){return r.json()}).then(function(d){$('msg').textContent=d.msg;if(d.url){$('dl').href=d.url;$('dl').hidden=false}}).catch(function(){$('msg').textContent='Connection error. Try again.'}).then(function(){b.disabled=false})};
+</script></body></html>
